@@ -1,0 +1,232 @@
+// =============================================================================
+// Main SCSS Entry Point
+// =============================================================================
+
+// Import order is important!
+@import 'variables';
+@import 'mixins';
+@import 'themes';
+@import 'components';
+
+// =============================================================================
+// Global Styles
+// =============================================================================
+
+// Smooth scrolling
+html {
+  scroll-behavior: smooth;
+}
+
+// Focus styles for accessibility
+*:focus-visible {
+  @include focus-ring();
+}
+
+// Selection styles
+::selection {
+  background-color: color-mix(in srgb, var(--color-primary) 25%, transparent);
+  color: var(--color-text-primary);
+}
+
+// Custom scrollbar
+@include screen-only {
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg-secondary);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 4px;
+    
+    &:hover {
+      background: color-mix(in srgb, var(--color-border) 80%, black);
+    }
+  }
+}
+
+// Print styles
+@include print-only {
+  * {
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+  }
+  
+  .theme-switcher,
+  .navbar,
+  .hero-scroll-indicator {
+    display: none !important;
+  }
+}
+
+// =============================================================================
+// Animation Classes (for GSAP integration)
+// =============================================================================
+
+.fade-in {
+  opacity: 0;
+  
+  &.animate {
+    opacity: 1;
+  }
+}
+
+.slide-up {
+  transform: translateY(30px);
+  opacity: 0;
+  
+  &.animate {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.slide-left {
+  transform: translateX(30px);
+  opacity: 0;
+  
+  &.animate {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.slide-right {
+  transform: translateX(-30px);
+  opacity: 0;
+  
+  &.animate {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.scale-in {
+  transform: scale(0.8);
+  opacity: 0;
+  
+  &.animate {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.rotate-in {
+  transform: rotate(-10deg) scale(0.8);
+  opacity: 0;
+  
+  &.animate {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+// Stagger animation delays
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+
+// =============================================================================
+// Loading States
+// =============================================================================
+
+.loading {
+  position: relative;
+  overflow: hidden;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-primary) 20%, transparent),
+      transparent
+    );
+    animation: shimmer 1.5s infinite;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    left: 100%;
+  }
+}
+
+// =============================================================================
+// Responsive Image Classes
+// =============================================================================
+
+.img-responsive {
+  max-width: 100%;
+  height: auto;
+}
+
+.img-cover {
+  @include img-cover;
+}
+
+.img-contain {
+  @include img-contain;
+}
+
+// =============================================================================
+// Accessibility Helpers
+// =============================================================================
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: var(--color-primary);
+  color: white;
+  padding: 8px;
+  text-decoration: none;
+  @include border-radius(base);
+  z-index: 1000;
+  
+  &:focus {
+    top: 6px;
+  }
+}
+
+// =============================================================================
+// Debug Helpers (remove in production)
+// =============================================================================
+
+@if false { // Set to true for debugging
+  * {
+    outline: 1px solid red !important;
+  }
+  
+  .container,
+  .container-fluid {
+    outline: 2px solid blue !important;
+  }
+  
+  [class*="col-"] {
+    outline: 1px solid green !important;
+  }
+}

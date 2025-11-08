@@ -1,0 +1,395 @@
+// =============================================================================
+// SCSS Mixins - Responsive Design & Utilities
+// =============================================================================
+
+@import 'variables';
+
+// =============================================================================
+// Responsive Breakpoint Mixins
+// =============================================================================
+
+// Mobile First Media Queries
+@mixin mobile-up {
+  @media (min-width: #{$mobile}) {
+    @content;
+  }
+}
+
+@mixin tablet-up {
+  @media (min-width: #{$tablet}) {
+    @content;
+  }
+}
+
+@mixin laptop-up {
+  @media (min-width: #{$laptop}) {
+    @content;
+  }
+}
+
+@mixin desktop-up {
+  @media (min-width: #{$desktop}) {
+    @content;
+  }
+}
+
+// Mobile First with Bootstrap Breakpoints
+@mixin bp-up($breakpoint) {
+  @if map-has-key($breakpoints, $breakpoint) {
+    @media (min-width: #{map-get($breakpoints, $breakpoint)}) {
+      @content;
+    }
+  } @else {
+    @warn "Unknown breakpoint: #{$breakpoint}.";
+  }
+}
+
+// Desktop First Media Queries (max-width)
+@mixin mobile-down {
+  @media (max-width: #{$mobile - 1px}) {
+    @content;
+  }
+}
+
+@mixin tablet-down {
+  @media (max-width: #{$tablet - 1px}) {
+    @content;
+  }
+}
+
+@mixin laptop-down {
+  @media (max-width: #{$laptop - 1px}) {
+    @content;
+  }
+}
+
+@mixin desktop-down {
+  @media (max-width: #{$desktop - 1px}) {
+    @content;
+  }
+}
+
+// Range Media Queries
+@mixin mobile-only {
+  @media (max-width: #{$tablet - 1px}) {
+    @content;
+  }
+}
+
+@mixin tablet-only {
+  @media (min-width: #{$tablet}) and (max-width: #{$laptop - 1px}) {
+    @content;
+  }
+}
+
+@mixin laptop-only {
+  @media (min-width: #{$laptop}) and (max-width: #{$desktop - 1px}) {
+    @content;
+  }
+}
+
+@mixin desktop-only {
+  @media (min-width: #{$desktop}) {
+    @content;
+  }
+}
+
+// Custom breakpoint range
+@mixin between($min, $max) {
+  @media (min-width: #{$min}) and (max-width: #{$max - 1px}) {
+    @content;
+  }
+}
+
+// =============================================================================
+// Utility Mixins
+// =============================================================================
+
+// Flexbox utilities
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin flex-column-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+// Grid utilities
+@mixin grid-center {
+  display: grid;
+  place-items: center;
+}
+
+@mixin grid-columns($columns, $gap: 1rem) {
+  display: grid;
+  grid-template-columns: repeat($columns, 1fr);
+  gap: $gap;
+}
+
+@mixin auto-fit-grid($min-width: 250px, $gap: 1rem) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax($min-width, 1fr));
+  gap: $gap;
+}
+
+// Position utilities
+@mixin absolute-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@mixin absolute-cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+// Size utilities
+@mixin size($width, $height: $width) {
+  width: $width;
+  height: $height;
+}
+
+@mixin square($size) {
+  @include size($size);
+}
+
+// Typography utilities
+@mixin font-size($size) {
+  @if map-has-key($font-sizes, $size) {
+    font-size: map-get($font-sizes, $size);
+  } @else {
+    font-size: $size;
+  }
+}
+
+@mixin font-weight($weight) {
+  @if map-has-key($font-weights, $weight) {
+    font-weight: map-get($font-weights, $weight);
+  } @else {
+    font-weight: $weight;
+  }
+}
+
+@mixin line-height($height) {
+  @if map-has-key($line-heights, $height) {
+    line-height: map-get($line-heights, $height);
+  } @else {
+    line-height: $height;
+  }
+}
+
+@mixin text-truncate {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@mixin text-clamp($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// Border utilities
+@mixin border-radius($radius) {
+  @if map-has-key($border-radius, $radius) {
+    border-radius: map-get($border-radius, $radius);
+  } @else {
+    border-radius: $radius;
+  }
+}
+
+// Shadow utilities
+@mixin box-shadow($shadow) {
+  @if map-has-key($shadows, $shadow) {
+    box-shadow: map-get($shadows, $shadow);
+  } @else {
+    box-shadow: $shadow;
+  }
+}
+
+// Transition utilities
+@mixin transition($properties: all, $duration: base, $easing: ease-in-out) {
+  $transition-duration: map-get($transitions, $duration);
+  @if $transition-duration == null {
+    $transition-duration: $duration;
+  }
+  transition: $properties $transition-duration $easing;
+}
+
+// Hover effects
+@mixin hover-lift {
+  @include transition(transform);
+  
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@mixin hover-scale($scale: 1.05) {
+  @include transition(transform);
+  
+  &:hover {
+    transform: scale($scale);
+  }
+}
+
+// Button utilities
+@mixin button-reset {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+@mixin button-style($bg-color, $text-color, $hover-bg: null, $hover-text: null) {
+  background-color: $bg-color;
+  color: $text-color;
+  border: none;
+  padding: 0.5rem 1rem;
+  @include border-radius(base);
+  @include transition();
+  cursor: pointer;
+  
+  &:hover {
+    background-color: $hover-bg or darken($bg-color, 10%);
+    color: $hover-text or $text-color;
+  }
+}
+
+// Card utilities
+@mixin card-style($bg: var(--color-bg-primary), $shadow: base) {
+  background: $bg;
+  @include border-radius(lg);
+  @include box-shadow($shadow);
+  padding: map-get($spacers, 6);
+  @include transition();
+  
+  &:hover {
+    @include box-shadow(lg);
+  }
+}
+
+// Image utilities
+@mixin img-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+@mixin img-contain {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+// Overlay utilities
+@mixin overlay($color: rgba(0, 0, 0, 0.5)) {
+  position: relative;
+  
+  &::before {
+    content: '';
+    @include absolute-cover;
+    background-color: $color;
+    pointer-events: none;
+  }
+}
+
+// Gradient utilities
+@mixin gradient-bg($direction, $colors...) {
+  background: linear-gradient($direction, $colors);
+}
+
+@mixin gradient-text($direction, $colors...) {
+  background: linear-gradient($direction, $colors);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// Animation utilities
+@mixin keyframes($name) {
+  @-webkit-keyframes #{$name} {
+    @content;
+  }
+  @keyframes #{$name} {
+    @content;
+  }
+}
+
+@mixin animation($name, $duration: 1s, $timing: ease-in-out, $delay: 0s, $iteration: 1, $direction: normal, $fill: both) {
+  animation: $name $duration $timing $delay $iteration $direction $fill;
+}
+
+// Scrollbar styling
+@mixin custom-scrollbar($width: 8px, $track-color: transparent, $thumb-color: var(--color-border)) {
+  &::-webkit-scrollbar {
+    width: $width;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: $track-color;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: $thumb-color;
+    @include border-radius(full);
+    
+    &:hover {
+      background: darken($thumb-color, 10%);
+    }
+  }
+}
+
+// Focus utilities
+@mixin focus-ring($color: var(--color-primary), $width: 2px, $offset: 2px) {
+  outline: $width solid $color;
+  outline-offset: $offset;
+}
+
+@mixin focus-visible {
+  &:focus-visible {
+    @include focus-ring();
+  }
+}
+
+// Print utilities
+@mixin print-only {
+  @media print {
+    @content;
+  }
+}
+
+@mixin screen-only {
+  @media screen {
+    @content;
+  }
+}

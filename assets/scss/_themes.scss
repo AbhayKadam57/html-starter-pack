@@ -1,0 +1,339 @@
+// =============================================================================
+// Theme System - CSS Custom Properties for Dynamic Theming
+// =============================================================================
+
+@import 'variables';
+
+// =============================================================================
+// CSS Custom Properties Generator
+// =============================================================================
+
+@mixin generate-theme-properties($theme-name, $theme-map) {
+  &[data-theme="#{$theme-name}"] {
+    @each $property, $value in $theme-map {
+      --color-#{$property}: #{$value};
+    }
+  }
+}
+
+// =============================================================================
+// Root CSS Custom Properties
+// =============================================================================
+
+:root {
+  // Generate theme variables for all themes
+  @each $theme-name, $theme-map in $themes {
+    @include generate-theme-properties($theme-name, $theme-map);
+  }
+  
+  // Default theme (fallback)
+  $default-theme: map-get($themes, default);
+  @each $property, $value in $default-theme {
+    --color-#{$property}: #{$value};
+  }
+  
+  // Typography custom properties
+  --font-family-primary: #{$font-family-primary};
+  --font-family-mono: #{$font-family-mono};
+  
+  // Font sizes
+  @each $size, $value in $font-sizes {
+    --font-size-#{$size}: #{$value};
+  }
+  
+  // Font weights
+  @each $weight, $value in $font-weights {
+    --font-weight-#{$weight}: #{$value};
+  }
+  
+  // Line heights
+  @each $height, $value in $line-heights {
+    --line-height-#{$height}: #{$value};
+  }
+  
+  // Spacing
+  @each $space, $value in $spacers {
+    --space-#{$space}: #{$value};
+  }
+  
+  // Border radius
+  @each $radius, $value in $border-radius {
+    --radius-#{$radius}: #{$value};
+  }
+  
+  // Shadows
+  @each $shadow, $value in $shadows {
+    --shadow-#{$shadow}: #{$value};
+  }
+  
+  // Transitions
+  @each $transition, $value in $transitions {
+    --transition-#{$transition}: #{$value};
+  }
+  
+  // Z-index
+  @each $level, $value in $z-index {
+    --z-#{$level}: #{$value};
+  }
+  
+  // Breakpoints (for JS usage)
+  --bp-mobile: #{$mobile};
+  --bp-tablet: #{$tablet};
+  --bp-laptop: #{$laptop};
+  --bp-desktop: #{$desktop};
+}
+
+// =============================================================================
+// Theme-aware Color Classes
+// =============================================================================
+
+// Background colors
+.bg-primary { background-color: var(--color-bg-primary); }
+.bg-secondary { background-color: var(--color-bg-secondary); }
+.bg-accent { background-color: var(--color-primary); }
+.bg-success { background-color: var(--color-success); }
+.bg-warning { background-color: var(--color-warning); }
+.bg-danger { background-color: var(--color-danger); }
+.bg-info { background-color: var(--color-info); }
+.bg-light { background-color: var(--color-light); }
+.bg-dark { background-color: var(--color-dark); }
+
+// Text colors
+.text-primary { color: var(--color-text-primary); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-muted { color: var(--color-text-muted); }
+.text-accent { color: var(--color-primary); }
+.text-success { color: var(--color-success); }
+.text-warning { color: var(--color-warning); }
+.text-danger { color: var(--color-danger); }
+.text-info { color: var(--color-info); }
+.text-light { color: var(--color-light); }
+.text-dark { color: var(--color-dark); }
+
+// Border colors
+.border-primary { border-color: var(--color-border); }
+.border-accent { border-color: var(--color-primary); }
+.border-success { border-color: var(--color-success); }
+.border-warning { border-color: var(--color-warning); }
+.border-danger { border-color: var(--color-danger); }
+.border-info { border-color: var(--color-info); }
+
+// =============================================================================
+// Theme-aware Component Styles
+// =============================================================================
+
+// Buttons
+.btn-theme {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-bg-primary);
+  
+  &:hover {
+    background-color: color-mix(in srgb, var(--color-primary) 80%, black);
+    border-color: color-mix(in srgb, var(--color-primary) 80%, black);
+  }
+  
+  &:focus {
+    box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--color-primary) 25%, transparent);
+  }
+}
+
+.btn-outline-theme {
+  background-color: transparent;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  
+  &:hover {
+    background-color: var(--color-primary);
+    color: var(--color-bg-primary);
+  }
+  
+  &:focus {
+    box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--color-primary) 25%, transparent);
+  }
+}
+
+// Cards
+.card-theme {
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-base);
+  
+  &:hover {
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+// Form controls
+.form-control-theme {
+  background-color: var(--color-bg-primary);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+  
+  &:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--color-primary) 25%, transparent);
+  }
+  
+  &::placeholder {
+    color: var(--color-text-muted);
+  }
+}
+
+// Navigation
+.navbar-theme {
+  background-color: color-mix(in srgb, var(--color-bg-primary) 95%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+  
+  .navbar-brand {
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-semibold);
+  }
+  
+  .nav-link {
+    color: var(--color-text-secondary);
+    
+    &:hover,
+    &.active {
+      color: var(--color-primary);
+    }
+  }
+}
+
+// =============================================================================
+// Theme Preview Colors (for theme switcher)
+// =============================================================================
+
+.theme-preview {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+  
+  &--default {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  }
+  
+  &--blue {
+    background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+  }
+  
+  &--green {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  }
+  
+  &--purple {
+    background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%);
+  }
+  
+  &--dark {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  }
+}
+
+// =============================================================================
+// Responsive Typography Scale
+// =============================================================================
+
+// Responsive headings
+h1, .h1 {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  
+  @include tablet-up {
+    font-size: var(--font-size-4xl);
+  }
+  
+  @include desktop-up {
+    font-size: var(--font-size-5xl);
+  }
+}
+
+h2, .h2 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  
+  @include tablet-up {
+    font-size: var(--font-size-3xl);
+  }
+  
+  @include desktop-up {
+    font-size: var(--font-size-4xl);
+  }
+}
+
+h3, .h3 {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
+  
+  @include tablet-up {
+    font-size: var(--font-size-2xl);
+  }
+  
+  @include desktop-up {
+    font-size: var(--font-size-3xl);
+  }
+}
+
+h4, .h4 {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
+  
+  @include tablet-up {
+    font-size: var(--font-size-xl);
+  }
+  
+  @include desktop-up {
+    font-size: var(--font-size-2xl);
+  }
+}
+
+h5, .h5 {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-normal);
+  
+  @include tablet-up {
+    font-size: var(--font-size-lg);
+  }
+  
+  @include desktop-up {
+    font-size: var(--font-size-xl);
+  }
+}
+
+h6, .h6 {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-normal);
+  
+  @include tablet-up {
+    font-size: var(--font-size-base);
+  }
+  
+  @include desktop-up {
+    font-size: var(--font-size-lg);
+  }
+}
+
+// =============================================================================
+// Theme Transition Animations
+// =============================================================================
+
+// Smooth theme transitions
+* {
+  transition: background-color var(--transition-base), 
+              color var(--transition-base), 
+              border-color var(--transition-base),
+              box-shadow var(--transition-base);
+}
+
+// Disable transitions during theme change to prevent flickering
+.theme-transitioning * {
+  transition: none !important;
+}
